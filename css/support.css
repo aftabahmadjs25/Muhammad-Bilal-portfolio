@@ -1,0 +1,186 @@
+/* .support-section removed as it's now integrated */
+
+.support-card {
+    flex: 1;
+    min-width: 300px;
+    background: linear-gradient(to bottom, rgba(15, 76, 58, 0.4) 0%, var(--clr-surface) 100%);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem 1.5rem 1.5rem;
+    box-sizing: border-box;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--clr-border);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+.support-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.support-header {
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.support-header h3 {
+    font-size: var(--fs-xl);
+    margin-bottom: 0.5rem;
+}
+
+/* Coffee Selection - Stacked Layout Default for robustness */
+.coffee-selection {
+    display: flex;
+    flex-direction: column;
+    /* Stack vertically to fit narrow columns */
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: var(--spacing-md);
+    background: var(--clr-bg);
+    padding: 1.5rem 1rem;
+    /* Vertical padding, tighter horizontal */
+    border-radius: var(--radius-md);
+    border: 1px solid var(--clr-border);
+}
+
+.coffee-icon-wrapper {
+    font-size: 2rem;
+    color: var(--clr-primary);
+    margin-right: 0;
+    margin-bottom: 0.2rem;
+}
+
+.coffee-multiplier {
+    display: none;
+    /* Hide 'x' globally for cleaner stacked look */
+}
+
+.coffee-options {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    width: 100%;
+    flex-wrap: wrap;
+    /* Allow wrapping if extremely narrow */
+}
+
+.coffee-btn {
+    width: 40px;
+    /* Compact size globally */
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid var(--clr-border);
+    background: var(--clr-surface);
+    color: var(--clr-text-main);
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.coffee-btn:hover {
+    border-color: var(--clr-accent);
+    color: var(--clr-accent);
+}
+
+.coffee-btn.active {
+    background: var(--clr-accent);
+    color: var(--clr-surface);
+    border-color: var(--clr-accent);
+    transform: scale(1.1);
+}
+
+.coffee-custom-input {
+    width: 50px;
+    /* Compact size globally */
+    height: 40px;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--clr-border);
+    background: var(--clr-surface);
+    color: var(--clr-text-main);
+    font-weight: bold;
+    font-size: 1rem;
+    text-align: center;
+    transition: all 0.2s ease;
+    padding: 0;
+}
+
+.coffee-custom-input:focus {
+    outline: none;
+    border-color: var(--clr-primary);
+}
+
+/* Form Inputs */
+.support-input-group {
+    margin-bottom: 1rem;
+}
+
+.support-input {
+    width: 100%;
+    padding: 1rem;
+    background: var(--clr-bg);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-sm);
+    color: var(--clr-text-main);
+    font-family: var(--ff-body);
+    transition: border-color 0.2s ease;
+}
+
+textarea.support-input {
+    resize: vertical;
+    /* Allow vertical resize only */
+    min-height: 80px;
+    max-height: 200px;
+    /* Prevent breaking layout */
+}
+
+.support-input:focus {
+    outline: none;
+    border-color: var(--clr-primary);
+}
+
+/* Monthly Checkbox */
+.support-checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: var(--spacing-md);
+    cursor: pointer;
+}
+
+.support-checkbox {
+    accent-color: var(--clr-primary);
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+/* Donate Button */
+.btn-support {
+    width: 100%;
+    background: var(--clr-primary);
+    color: #ffffff;
+    padding: 0.8rem;
+    border: none;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-support:hover {
+    background: var(--clr-primary-light);
+    transform: translateY(-2px);
+}
+
+/* Mobile Responsiveness - Redundant as default is now stacked/compact */
+@media (max-width: 480px) {
+    .support-card {
+        padding: 1rem;
+    }
+}

@@ -1,0 +1,206 @@
+/* layout.css */
+.container {
+    width: 90%;
+    max-width: var(--container-width);
+    margin-inline: auto;
+    padding-inline: var(--spacing-sm);
+}
+
+section {
+    padding-block: var(--spacing-lg);
+}
+
+.grid {
+    display: grid;
+    gap: var(--spacing-md);
+}
+
+.flex {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Header/Nav Layout */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: var(--clr-surface-glass);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--clr-border);
+    transition: all var(--transition-normal);
+}
+
+header .container {
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+nav ul {
+    display: flex;
+    gap: var(--spacing-md);
+    margin: 0;
+    /* reset */
+    padding: 0;
+    /* reset */
+    list-style: none;
+    /* reset */
+}
+
+/* Global Nav Link Styles (Desktop & Mobile Base) */
+nav ul li a {
+    transition: color var(--transition-fast);
+}
+
+nav ul li a.active {
+    color: var(--clr-accent);
+    font-weight: var(--fw-bold);
+}
+
+/* Mobile Nav Overlay (Hidden by default on Desktop) */
+.mobile-nav-toggle {
+    display: none;
+}
+
+.theme-toggle {
+    background: transparent;
+    border: none;
+    color: var(--clr-text-main);
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: color var(--transition-fast);
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-toggle:hover {
+    color: var(--clr-accent);
+}
+
+@media (max-width: 768px) {
+    nav ul {
+        position: fixed;
+        top: 81px;
+        /* Just below header border */
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: auto;
+        min-height: calc(100vh - 81px);
+        background-color: var(--clr-bg);
+        flex-direction: column;
+        justify-content: flex-start;
+        /* Start from top */
+        align-items: center;
+        /* Center horizontally */
+        text-align: center;
+        padding-top: var(--spacing-lg);
+        gap: var(--spacing-md);
+
+        transform: translateY(-150%);
+        /* Start completely hidden above */
+        transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        z-index: 999;
+        /* Behind header visually if needed, but creates distinct layer */
+        border-top: 1px solid var(--clr-border);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    nav ul[data-visible="true"] {
+        transform: translateY(0);
+    }
+
+    /* Menu Links Styling */
+    nav ul li {
+        margin: 0;
+        /* Remove margin, rely on gap */
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    nav ul li a {
+        font-size: 1.5rem;
+        font-weight: var(--fw-medium);
+        color: var(--clr-text-main);
+        display: block;
+        padding: 0.5rem 1rem;
+    }
+
+    nav ul li a:hover,
+    nav ul li a:focus,
+    nav ul li a.active {
+        color: var(--clr-accent);
+    }
+
+    /* Staggered Animation */
+    nav ul[data-visible="true"] li {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    nav ul[data-visible="true"] li:nth-child(1) {
+        transition-delay: 0.1s;
+    }
+
+    nav ul[data-visible="true"] li:nth-child(2) {
+        transition-delay: 0.15s;
+    }
+
+    nav ul[data-visible="true"] li:nth-child(3) {
+        transition-delay: 0.2s;
+    }
+
+    nav ul[data-visible="true"] li:nth-child(4) {
+        transition-delay: 0.25s;
+    }
+
+    nav ul[data-visible="true"] li:nth-child(5) {
+        transition-delay: 0.3s;
+    }
+
+    nav ul[data-visible="true"] li:nth-child(6) {
+        transition-delay: 0.35s;
+    }
+
+    .mobile-nav-toggle {
+        display: block;
+        z-index: 1001;
+        background: transparent;
+        border: none;
+        color: var(--clr-primary);
+        font-size: 2rem;
+        cursor: pointer;
+        padding: 0.5rem;
+        transition: color var(--transition-fast);
+        /* No fixed position needed if inside flex container of header */
+    }
+
+    .mobile-nav-toggle:hover {
+        color: var(--clr-accent);
+    }
+}
