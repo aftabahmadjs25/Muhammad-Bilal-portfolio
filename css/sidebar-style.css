@@ -96,13 +96,30 @@
 
     .sidebar-link:hover {
         width: 45px;
-        /* Override hover expansion */
-        transform: translateY(-3px);
-        /* Jump up instead */
+        /* Keep fixed width on mobile */
+        transform: translateY(-5px);
     }
 
     .link-text {
-        display: none;
-        /* Icon only on mobile */
+        display: none !important;
+        /* Force hide text on mobile */
+    }
+}
+
+/* Contact Section Social Links Specifics */
+.contact-social-links .sidebar-link {
+    position: relative;
+    transform: none;
+}
+
+.contact-social-links .sidebar-link:hover {
+    transform: translateY(-5px);
+    /* Jump up instead of side for horizontal layout */
+}
+
+@media (min-width: 769px) {
+    .contact-social-links .sidebar-link:hover {
+        width: 180px;
+        /* Expand only on desktop */
     }
 }
